@@ -1,0 +1,12 @@
+name: mcp-ch36-handoff-lab
+services:
+  lab:
+    build: ./backend
+    image: mcp-ch36-companion-backend:local
+    network_mode: none
+    environment:
+      PYTHONPATH: /project/backend:/app
+      LANGSMITH_TRACING: "false"
+    volumes: [./backend:/project/backend:ro]
+    command: [python, /project/backend/coordination_lab.py]
+    init: true
