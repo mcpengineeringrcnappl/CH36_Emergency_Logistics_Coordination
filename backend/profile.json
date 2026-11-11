@@ -1,0 +1,209 @@
+{
+  "chapter": 36,
+  "title": "Emergency Logistics Coordination",
+  "concept": "Multi-Agent Orchestration and Workflow Design",
+  "domain": "Emergency Response",
+  "policy": "Define workflow state, agent role boundaries, timeout, retries, escalation and human command authority.",
+  "entities": [
+    "Incident",
+    "resource",
+    "task",
+    "agency",
+    "handoff",
+    "dependency"
+  ],
+  "capabilities": [
+    {
+      "name": "resource_availability",
+      "description": "Resource availability",
+      "server": "primary"
+    },
+    {
+      "name": "task_delegation",
+      "description": "task delegation",
+      "server": "primary"
+    },
+    {
+      "name": "status_aggregation",
+      "description": "status aggregation",
+      "server": "primary"
+    },
+    {
+      "name": "handoff",
+      "description": "handoff",
+      "server": "primary"
+    }
+  ],
+  "servers": [
+    "primary"
+  ],
+  "read_only": false,
+  "workflow": "emergency-review",
+  "records": [
+    {
+      "id": "43aa8efe-3a33-4b41-94f9-10e7c8780021",
+      "workspace": "workspace-east",
+      "subject": "subject-alpha",
+      "encounter": "encounter-alpha",
+      "title": "Incident / synthetic alpha",
+      "kind": "Incident",
+      "data": {
+        "incident": "Training exercise only",
+        "resources": [
+          {
+            "name": "Sandbox response unit",
+            "available": true
+          },
+          {
+            "name": "Unavailable unit",
+            "available": false
+          }
+        ],
+        "dependencies": [
+          "agency acceptance",
+          "human command review"
+        ]
+      }
+    },
+    {
+      "id": "c089d8c6-5200-488f-ba9c-05c22e3dccac",
+      "workspace": "workspace-east",
+      "subject": "subject-beta",
+      "encounter": "encounter-beta",
+      "title": "Incident / synthetic beta",
+      "kind": "Incident",
+      "data": {
+        "incident": "Training exercise only",
+        "resources": [
+          {
+            "name": "Sandbox response unit",
+            "available": true
+          },
+          {
+            "name": "Unavailable unit",
+            "available": false
+          }
+        ],
+        "dependencies": [
+          "agency acceptance",
+          "human command review"
+        ]
+      }
+    },
+    {
+      "id": "65b26875-a41e-4cc6-ac71-bfe37e8f766b",
+      "workspace": "workspace-west",
+      "subject": "subject-alpha",
+      "encounter": "encounter-alpha",
+      "title": "Incident / synthetic alpha",
+      "kind": "Incident",
+      "data": {
+        "incident": "Training exercise only",
+        "resources": [
+          {
+            "name": "Sandbox response unit",
+            "available": true
+          },
+          {
+            "name": "Unavailable unit",
+            "available": false
+          }
+        ],
+        "dependencies": [
+          "agency acceptance",
+          "human command review"
+        ]
+      }
+    },
+    {
+      "id": "c325963a-3f21-46ce-a5b2-1095501f234d",
+      "workspace": "workspace-west",
+      "subject": "subject-beta",
+      "encounter": "encounter-beta",
+      "title": "Incident / synthetic beta",
+      "kind": "Incident",
+      "data": {
+        "incident": "Training exercise only",
+        "resources": [
+          {
+            "name": "Sandbox response unit",
+            "available": true
+          },
+          {
+            "name": "Unavailable unit",
+            "available": false
+          }
+        ],
+        "dependencies": [
+          "agency acceptance",
+          "human command review"
+        ]
+      }
+    }
+  ],
+  "example_parameters": {
+    "commander_confirmed": true
+  },
+  "denied_parameters": {
+    "commander_confirmed": false
+  },
+  "parameter_schema": {
+    "type": "object",
+    "properties": {
+      "commander_confirmed": {
+        "type": "boolean",
+        "default": true
+      }
+    },
+    "additionalProperties": false
+  },
+  "record_schema": {
+    "type": "object",
+    "properties": {
+      "incident": {
+        "type": "string"
+      },
+      "resources": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "available": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "name",
+            "available"
+          ]
+        }
+      },
+      "dependencies": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      }
+    },
+    "required": [
+      "incident",
+      "resources",
+      "dependencies"
+    ]
+  },
+  "ui_port": 5209,
+  "api_port": 8036,
+  "accent": "#34746c",
+  "personas": [
+    "Incident coordinator",
+    "logistics lead",
+    "shelter manager"
+  ],
+  "limitations": [
+    "Synthetic fixtures only; no external-system operation, professional decision or compliance certification.",
+    "Public local demo identities are not production authentication."
+  ]
+}
